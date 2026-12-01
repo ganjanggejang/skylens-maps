@@ -3,7 +3,7 @@ import type { SourceState } from '../data/types'
 import type { PlaceEntry } from '../data/place'
 import { buildingBrand, buildingTitle, normalizeText, propertyText } from '../data/building-name'
 import { isTransportBuilding, routeMode, TRANSPORT } from '../data/transport'
-import { useI18n } from '../i18n'
+import { NUMBER_LOCALES, useI18n, type Language } from '../i18n'
 
 const buildingFields = [
   ['Asset', 'asset'], ['Category', 'category'], ['Zoning', 'zoning'],
@@ -23,8 +23,8 @@ function hasValue(value: unknown): boolean {
   return value !== null && value !== undefined && value !== ''
 }
 
-function formatValue(value: unknown, language = 'ko'): string {
-  if (typeof value === 'number') return value.toLocaleString(language === 'en' ? 'en-US' : 'ko-KR')
+function formatValue(value: unknown, language: Language = 'ko'): string {
+  if (typeof value === 'number') return value.toLocaleString(NUMBER_LOCALES[language])
   return String(value)
 }
 
@@ -64,7 +64,7 @@ export function SelectionDetail({ selection, routeStops, buildingRoutes, poiStat
   const fields = kind === 'building' ? buildingFields : kind === 'road' ? roadFields : kind === 'route' ? routeFields : poiFields
   const location = kind === 'building' || kind === 'poi' ? address(properties) : ''
   const buildingName = buildingTitle(properties, id)
-  const title = kind === 'building' ? (language === 'en' && !propertyText(properties, 'Name') && !buildingBrand(properties) ? `${t('building')} ${id}` : buildingName) :
+  const title = kind === 'building' ? (language !== 'ko' && !propertyText(properties, 'Name') && !buildingBrand(properties) ? `${t('building')} ${id}` : buildingName) :
     (hasValue(properties.Name) ? formatValue(properties.Name) : `${t(kind)} ${id}`)
   const brand = kind === 'building' ? buildingBrand(properties) : ''
   const listedStops = kind === 'route' ? uniqueRouteStops(routeStops) : []

@@ -1,4 +1,4 @@
-import type { FeatureCollection, Point } from 'geojson'
+import type { FeatureCollection, Geometry, Point } from 'geojson'
 import type {
   ExpressionSpecification,
   FilterSpecification,
@@ -86,8 +86,8 @@ export const GROUPS = {
   districts: {
     label: '행정구역',
     source: 'area',
-    layers: ['district-fill', 'district-outline'],
-    defaultVisible: false,
+    layers: ['district-fill', 'district-outline', 'district-label'],
+    defaultVisible: true,
     color: '#679c83',
   },
   bus: {
@@ -172,6 +172,21 @@ const trackFilter = (category: 'Train' | 'Tram'): FilterSpecification => [
   ['==', ['get', 'Category'], category],
 ]
 const areaObjectFilter = (object: string): FilterSpecification => ['==', ['get', 'Object'], object]
+
+/** Property that holds the trimmed district name used by the district-label layer. */
+export const DISTRICT_LABEL = '_districtLabel'
+
+/** Adds a trimmed display name to each district so labels do not render stray whitespace. */
+export function withDistrictLabels<T extends Geometry>(data: FeatureCollection<T>): FeatureCollection<T> {
+  return {
+    ...data,
+    features: data.features.map(feature => {
+      const name = feature.properties?.Name
+      if (feature.properties?.Object !== 'District' || typeof name !== 'string') return feature
+      return { ...feature, properties: { ...feature.properties, [DISTRICT_LABEL]: name.trim() } }
+    }),
+  }
+}
 
 export function addWaterLayer(
   map: MapLibreMap,
@@ -365,6 +380,29 @@ export function addDistrictLayers(map: MapLibreMap, objects: Record<string, numb
       },
       'building-fill',
     )
+    map.addLayer({
+      id: 'district-label',
+      type: 'symbol',
+      source: 'area',
+      filter: ['all', ['==', ['get', 'Object'], 'District'], ['!=', ['get', DISTRICT_LABEL], '']],
+      layout: {
+        visibility: 'none',
+        'text-field': ['get', DISTRICT_LABEL],
+        'text-font': ['Segoe UI'],
+        'text-size': ['interpolate', ['linear'], ['zoom'], 9, 12, 13, 16, 16, 20],
+        'text-letter-spacing': 0.08,
+        'text-max-width': 8,
+        'text-padding': 8,
+        'text-allow-overlap': false,
+        'symbol-placement': 'point',
+      },
+      paint: {
+        'text-color': '#2f5f47',
+        'text-halo-color': '#fffdf9',
+        'text-halo-width': 2,
+        'text-opacity': ['interpolate', ['linear'], ['zoom'], 15, 1, 17, 0.55],
+      },
+    })
   }
 }
 

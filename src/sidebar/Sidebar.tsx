@@ -86,6 +86,7 @@ export function Sidebar({ status, error, sourceStates, selection,
         <div className="language-switch" role="group" aria-label={t('language')}>
           <button type="button" lang="ko" aria-pressed={language === 'ko'} onClick={() => setLanguage('ko')}>한국어</button>
           <button type="button" lang="en" aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>English</button>
+          <button type="button" lang="zh-CN" aria-pressed={language === 'zh'} onClick={() => setLanguage('zh')}>简体中文</button>
         </div>
       </div>
       {status === 'ready' && <>

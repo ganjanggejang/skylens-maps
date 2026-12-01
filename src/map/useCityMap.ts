@@ -125,6 +125,7 @@ export function useCityMap(routing: RoutingLifecycle) {
           void loader.loadWater(current.installWater).catch(() => {})
         }
         loadSearchSources()
+        if (current.visibility.districts && dataset.extraInfo.area.objects.District) loadArea()
       } catch (cause) {
         if (loader.active) {
           setError(cause instanceof Error ? cause.message : String(cause))

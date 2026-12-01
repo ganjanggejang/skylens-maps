@@ -40,20 +40,23 @@ export function searchEntries(entries: PlaceEntry[], query: string): PlaceEntry[
 }
 
 const labels: Record<Selection['kind'], string> = { building: '건물', road: '도로', poi: '시설·정류장', route: '노선' }
+const zhLabels: Record<Selection['kind'], string> = { building: '建筑', road: '道路', poi: '设施·站点', route: '线路' }
 
 export function searchEntryLabel(entry: PlaceEntry, language: Language = 'ko') {
   const { selection } = entry
   if (selection.kind === 'building') {
     const title = buildingTitle(selection.properties, selection.id)
-    return language === 'en' && !propertyText(selection.properties, 'Name') && !buildingBrand(selection.properties) ?
-      `Building ${selection.id}` : title
+    if (language !== 'ko' && !propertyText(selection.properties, 'Name') && !buildingBrand(selection.properties))
+      return language === 'zh' ? `建筑 ${selection.id}` : `Building ${selection.id}`
+    return title
   }
   return propertyText(selection.properties, 'Name') || (language === 'en' ?
     `Unnamed ${{ building: 'building', road: 'road', poi: 'facility or stop', route: 'route' }[selection.kind]}` :
-    `이름 없는 ${labels[selection.kind]}`)
+    language === 'zh' ? `未命名${zhLabels[selection.kind]}` : `이름 없는 ${labels[selection.kind]}`)
 }
 
 export function searchEntryKind(entry: PlaceEntry, language: Language = 'ko') {
+  if (language === 'zh') return zhLabels[entry.selection.kind]
   return language === 'en' ? { building: 'Building', road: 'Road', poi: 'Facility · stop', route: 'Route' }[entry.selection.kind] : labels[entry.selection.kind]
 }
 export function searchEntryBrand(entry: PlaceEntry) {
