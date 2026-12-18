@@ -97,6 +97,7 @@ namespace CityMap
             _setting = new CityMapSetting(this);
             _setting.RegisterInOptionsUI();
             GameManager.instance.localizationManager.AddSource("en-US", new CityMapLocale(_setting));
+            GameManager.instance.localizationManager.AddSource("zh-HANS", new CityMapLocaleZH(_setting));
             updateSystem.UpdateAt<CityMapUISystem>(SystemUpdatePhase.UIUpdate);
             var dataRoot = Path.Combine(Application.persistentDataPath, "ModsData", "CityMap");
             _housekeeping = Task.Run(() =>
