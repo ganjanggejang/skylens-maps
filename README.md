@@ -26,7 +26,7 @@ The local map server runs only while the game and mod are running. Existing brow
 - Click a building, road, route, or transit stop to inspect its exported details. Select a transit route to see nearby stops; select a transport facility to see nearby route candidates.
 - Search building names, brands, addresses, roads, POIs, and routes. Results can be used as an origin or destination.
 - Compare estimated driving and public transit routes. Driving follows exported road centerlines and one-way direction. Transit uses passenger routes, nearby stops, walking links, and up to two transfers.
-- Switch the interface between English and Korean. The choice is stored in the browser; names and addresses from Carto remain in their original language.
+- Switch the interface between English, Korean, and Simplified Chinese. The choice is stored in the browser; names and addresses from Carto remain in their original language.
 
 Directions are estimates, not the game's route planner. The export does not provide turn restrictions, stop-to-route IDs, exact stop order, schedules, or service direction. Transit links and waiting times are inferred, and transit routes are treated as bidirectional. Map orientation and distance accuracy have not been validated against the game view. Large exports can briefly pause the game, and water is unavailable if depth-mask generation fails. See [release notes](mod/CityMap/RELEASE_NOTES.md) for player-facing limitations and troubleshooting.
 
