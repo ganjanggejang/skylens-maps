@@ -114,7 +114,7 @@ namespace CityMap.Data
 
             var parts = cartoFiles.OrderBy(item => item.Key, StringComparer.Ordinal)
                 .Select(item => item.Key + ":" + item.Value["sha256"]).ToList();
-            parts.Insert(0, "CityMap-snapshot-layout-v3");
+            parts.Insert(0, "CityMap-snapshot-layout-v4");
             var datasetId = HashBytes(Encoding.UTF8.GetBytes(string.Join("\n", parts))).Substring(0, 16);
             var manifest = new Dictionary<string, object>
             {

@@ -41,7 +41,8 @@ namespace CityMap.Data
                 var tie = tiff.Doubles(33922);
                 if (scale.Length < 2 || tie.Length != 6 || scale[0] <= 0 || scale[1] <= 0)
                     throw new InvalidDataException("Invalid Depth.tif pixel scale or tie point");
-                var noDataText = tiff.Ascii(42113).Trim('\0', ' ');
+                // Carto formats this tag using the game's current culture.
+                var noDataText = tiff.Ascii(42113).Trim('\0', ' ').Replace(',', '.');
                 if (!double.TryParse(noDataText, NumberStyles.Float, CultureInfo.InvariantCulture, out var noData) ||
                     double.IsNaN(noData) || double.IsInfinity(noData))
                     throw new InvalidDataException("Depth.tif has no finite NoData value");
