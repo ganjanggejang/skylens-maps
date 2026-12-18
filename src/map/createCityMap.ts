@@ -20,6 +20,7 @@ import {
   addBaseLayers,
   addBuildingPlaceLayer,
   addDistrictLayers,
+  withDistrictLabels,
   addStationLayer,
   addSubwayPlaceLayers,
   addTransportLayers,
@@ -202,7 +203,7 @@ export function createCityMap(
     counts = { ...counts, districts: objects.District ?? 0 }
     if (!objects.District) visibility.districts = false
     if (data.features.length) {
-      map.addSource('area', { type: 'geojson', data })
+      map.addSource('area', { type: 'geojson', data: withDistrictLabels(data) })
       addDistrictLayers(map, objects)
       setGroupVisibility(map, 'districts', visibility.districts)
     }

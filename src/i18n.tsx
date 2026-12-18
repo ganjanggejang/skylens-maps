@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 
-export type Language = 'ko' | 'en'
+export type Language = 'ko' | 'en' | 'zh'
 
 const ko = {
   language: '언어', menu: '지도 메뉴', intro: '도로와 건물을 탐색하세요.', directions: '길찾기',
@@ -122,8 +122,68 @@ const en: Record<keyof typeof ko, string> = {
   stopName: 'Stop #{number}', routeName: 'Route #{number}',
 }
 
+const zh: Record<keyof typeof ko, string> = {
+  language: '语言', menu: '地图菜单', intro: '浏览道路和建筑。', directions: '路线',
+  expandSidebar: '展开侧边栏', collapseSidebar: '收起侧边栏',
+  mapLoading: '正在加载地图数据…', mapFailed: '无法加载地图', retry: '重试',
+  snapshot: '快照', snapshotLoading: '正在准备地图', snapshotReady: '地图已就绪',
+  snapshotPartial: '部分数据不可用', snapshotError: '地图错误',
+  routeDataLoading: '正在准备道路寻路数据…', map: '城市地图',
+  building: '建筑', road: '道路', poi: '设施·站点', route: '线路', transit: '公共交通',
+  unnamed: '未命名{kind}', detail: '所选对象详情', closeDetail: '关闭详情',
+  setOrigin: '设为起点', setDestination: '设为终点', brand: '入驻商户',
+  asset: '资产', category: '分类', zoning: '分区', resident: '居民', employee: '员工',
+  lane: '车道', limit: '限速', direction: '方向', form: '形式', transport: '交通方式',
+  color: '颜色', length: '长度', passenger: '乘客', stop: '站点', usage: '使用率', vehicle: '车辆', object: '类型',
+  nearbyRoutes: '附近公交线路', transportLoading: '正在加载交通数据…',
+  transportFailed: '无法加载交通数据。', noLinkedRoutes: '未找到关联的线路候选。',
+  nearbyRoutesNote: '线路根据设施和站点位置推测。导出数据中没有建筑与线路的关联 ID。',
+  nearbyStops: '附近站点', unnamedStop: '未命名站点 #{number}',
+  stopsLoading: '正在加载站点数据…', stopsFailed: '无法加载站点数据。',
+  noStops: '未在该线路附近找到站点。',
+  nearbyStopsNote: '此列表按线路走向从起点开始排序，为推测结果。导出数据中没有停靠顺序和关联 ID，可能与游戏内顺序不同。',
+  extraInfoRegion: '附加信息区域', extraInfo: '附加信息', noExtraInfo: '没有可显示的附加信息。', internalId: '地图内部 ID：{id}',
+  searchRegion: '地图搜索', search: '搜索', searchPlaceholder: '搜索名称或地址', searchResults: '{count} 个结果',
+  firstHundred: '仅显示前 100 个', noResults: '没有搜索结果。', searchResultsAria: '{label} 的搜索结果',
+  searchLoading: '正在加载设施和线路搜索数据…', searchFailed: '无法加载{sources}的搜索数据，当前结果可能不完整。',
+  back: '← 返回', origin: '起点', destination: '终点', swapAria: '交换起点和终点',
+  swap: '交换起终点 ↕', samePlace: '起点和终点相同。', calculating: '正在计算路线…', findRoute: '查找路线',
+  showVehicle: '在地图上显示驾车路线', showTransit: '在地图上显示公交路线',
+  minutes: '{count} 分钟', routeSummary: '{count} 段道路中心线 · 接驳 {distance} 米',
+  vehicleAccessFailed: '起点或终点 250 米内没有道路。',
+  vehicleDisconnected: '按允许的通行方向找不到连通路线。',
+  vehicleNote: '预计时间 · 未计入交通状况 · 按道路限速的 80% 计算',
+  transfers: '换乘 {count} 次', walk: '步行 {distance} 米', wait: '等候 {minutes} 分钟',
+  transitNoService: '没有可用的客运线路和站点。',
+  transitAccessFailed: '起点或终点步行 1 公里内没有站点。',
+  transitDisconnected: '在步行接驳和最多 2 次换乘内找不到路线。',
+  transitCalculating: '正在计算公交路线…', transitDataLoading: '正在准备站点和线路数据…',
+  selectPlaces: '选择起点和终点以查找路线。',
+  assumptionStops: '站点位置和顺序根据线路走向推测', assumptionBidirectional: '假定线路双向运行',
+  assumptionWait: '不使用时刻表，每次上车按平均等候 5 分钟计算',
+  layers: '图层', mapLayers: '地图图层', transitLayers: '公共交通图层',
+  transportNote: '公交、火车、有轨电车、地铁、轮船和渡轮显示线路、站点和设施。航空只显示站点和设施。',
+  loading: '加载中', noData: '无数据', count: '{count} 个', loadError: '加载错误',
+  retryLayer: '错误 · 重新开启以重试', loadOnEnable: '{count} 个 · 开启后加载',
+  waterData: '水域数据：', districtData: '行政区数据：', poiData: '交通设施和站点数据：', routeData: '线路数据：',
+  water: '水域', buildings: '建筑', roads: '道路', tracks: '铁路', pathways: '步行道', waterways: '航道', districts: '行政区',
+  bus: '公交', train: '火车', tram: '有轨电车', subway: '地铁', ship: '轮船', ferry: '渡轮', air: '航空',
+  roadNotReady: '道路数据尚未准备好。', waterMissing: '缺少水深数据',
+  mapRenderError: '地图渲染错误：{detail}', unknownError: '未知错误',
+  workerTransitNotReady: '公交寻路数据尚未准备好。', workerRoadNotReady: '道路数据尚未准备好。',
+  requestFailed: '{file} 请求失败（HTTP {status}）', invalidJson: '无法读取 {file} 的 JSON',
+  invalidGeojson: '{file} 的 GeoJSON 结构无效', missingDataset: '缺少数据集 ID。请重新运行 npm run prepare:data',
+  areaMetadataMissing: '缺少区域元数据', areaMetadataInvalid: '区域元数据结构无效',
+  waterMetadataMissing: '缺少水深元数据', waterMetadataInvalid: '水深元数据结构无效',
+  waterImageFailed: '无法加载 water-mask.png 图像', emptyCoordinates: '坐标数组为空', invalidCoordinates: '坐标无效',
+  transitSourceFailed: '无法加载{source}数据。', networkRoadMissing: 'Network_Centerline.json 中没有道路',
+  transitPrepareFailed: '无法准备公共交通数据。', routingFailed: '路线计算错误',
+  routingWorkerFailed: '无法启动路线计算线程。', transitWorkerFailed: '无法启动公交路线计算线程。',
+  stopName: '站点 #{number}', routeName: '线路 #{number}',
+}
+
 export type TranslationKey = keyof typeof ko
-const messages = { ko, en }
+const messages = { ko, en, zh }
 const STORAGE_KEY = 'cities-maps-language'
 
 type I18n = {
@@ -134,18 +194,41 @@ type I18n = {
 }
 const Context = createContext<I18n | null>(null)
 
-function initialLanguage(): Language {
-  try { return window.localStorage.getItem(STORAGE_KEY) === 'ko' ? 'ko' : 'en' } catch { return 'en' }
+const LANGUAGES: readonly Language[] = ['ko', 'en', 'zh']
+
+export function isLanguage(value: unknown): value is Language {
+  return typeof value === 'string' && (LANGUAGES as readonly string[]).includes(value)
 }
+
+export function browserLanguage(languages: readonly string[] = []): Language {
+  for (const tag of languages) {
+    const code = tag.toLowerCase()
+    if (code.startsWith('zh')) return 'zh'
+    if (code.startsWith('ko')) return 'ko'
+    if (code.startsWith('en')) return 'en'
+  }
+  return 'en'
+}
+
+function initialLanguage(): Language {
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY)
+    if (isLanguage(stored)) return stored
+  } catch { /* Storage may be disabled. */ }
+  try { return browserLanguage(navigator.languages ?? [navigator.language]) } catch { return 'en' }
+}
+
+export const NUMBER_LOCALES: Record<Language, string> = { ko: 'ko-KR', en: 'en-US', zh: 'zh-CN' }
+const HTML_LANG: Record<Language, string> = { ko: 'ko', en: 'en', zh: 'zh-CN' }
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>(initialLanguage)
   useEffect(() => {
-    document.documentElement.lang = language
+    document.documentElement.lang = HTML_LANG[language]
     try { window.localStorage.setItem(STORAGE_KEY, language) } catch { /* Storage may be disabled. */ }
   }, [language])
   const t: I18n['t'] = (key, values = {}) => messages[language][key].replace(/\{(\w+)\}/g, (_, name: string) => String(values[name] ?? `{${name}}`))
-  const number = (value: number) => new Intl.NumberFormat(language === 'ko' ? 'ko-KR' : 'en-US').format(value)
+  const number = (value: number) => new Intl.NumberFormat(NUMBER_LOCALES[language]).format(value)
   return <Context.Provider value={{ language, setLanguage, t, number }}>{children}</Context.Provider>
 }
 
