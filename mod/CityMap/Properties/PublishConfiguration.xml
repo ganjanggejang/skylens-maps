@@ -44,9 +44,10 @@ The original SKYLENS MAPS code and artwork are licensed under GPL-3.0-only.
   </LongDescription>
   <Thumbnail Value="Properties/Thumbnail.png" />
   <Tag Value="Code Mod" />
-  <ModVersion Value="0.1.6" />
+  <ModVersion Value="0.1.7" />
   <ChangeLog>
-Fixed map export failures caused by unused terrain rasters. SKYLENS MAPS now exports only Depth.tif for water rendering and no longer requests elevation or world terrain rasters.
+- Added Simplified Chinese language support. Thanks to Beicxxxx for the contribution.
+- Fixed missing water rendering in locales that use decimal commas in Carto's GeoTIFF metadata.
   </ChangeLog>
   <GameVersion Value="1.6.*" />
   <Dependency Id="87428" />
