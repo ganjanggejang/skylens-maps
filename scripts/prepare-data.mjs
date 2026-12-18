@@ -119,7 +119,7 @@ async function prepare() {
   const snapshotFiles = Object.entries(manifest.files).map(([file, info]) => `${file}:${info.sha256 ?? 'unavailable'}`)
   snapshotFiles.push(...rasters.map(file => `${file}:${manifest.cartoFiles[file].sha256}`))
   snapshotFiles.push(...styles.map(file => `Styles/${file}:${manifest.cartoFiles[`Styles/${file}`].sha256}`))
-  snapshotFiles.unshift('CityMap-snapshot-layout-v2')
+  snapshotFiles.unshift('CityMap-snapshot-layout-v3')
   manifest.datasetId = createHash('sha256').update(snapshotFiles.join('\n')).digest('hex').slice(0, 16)
 
   await writeFile(join(output, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`)

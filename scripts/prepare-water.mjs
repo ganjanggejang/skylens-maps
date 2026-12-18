@@ -18,7 +18,9 @@ export async function prepareWater(inputPath, outputPath, buildingBounds) {
 
   const tiePoints = await image.getTiePoints()
   const pixelScale = await image.fileDirectory.getValue(33550)
-  const noData = image.getGDALNoData()
+  // Carto may write a decimal comma when formatting the GDAL_NODATA tag.
+  const noDataText = (await image.fileDirectory.getValue('GDAL_NODATA'))?.replace(/\0+$/, '').trim()
+  const noData = noDataText ? Number(noDataText.replace(',', '.')) : NaN
   if (tiePoints.length !== 1 || !pixelScale || pixelScale[0] <= 0 || pixelScale[1] <= 0 ||
       !Number.isFinite(noData)) {
     throw new Error('수심 GeoTIFF의 기준점·픽셀 크기·NoData를 확인할 수 없습니다')
